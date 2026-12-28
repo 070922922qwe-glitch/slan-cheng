@@ -1,0 +1,152 @@
+/* Mobile & responsive touch layer — desktop remains untouched */
+html,body{height:100%;height:100dvh;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#speech{pointer-events:auto;touch-action:manipulation}
+#speech .lines{pointer-events:auto}
+#next .talk-ops{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+#next .talk-btn{border:none;background:none;padding:4px 6px;margin:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;line-height:1.4;border-radius:3px}
+#next .talk-btn:hover,#next .talk-btn:active{color:#ffe2a9;background:#e6c59922}
+
+/* Touch HUD container — hidden on desktop until body.touch is active */
+#touchUI{position:fixed;inset:0;z-index:4;pointer-events:none}
+body:not(.touch) #touchUI{display:none!important}
+body.touch canvas,body.touch canvas:active{cursor:default}
+body.touch #keys{display:none!important}
+body.touch #hint{pointer-events:auto;cursor:pointer}
+body.touch #hint kbd{display:none}
+body.touch #hint:not(:empty):before{content:"◇ ";color:var(--gold)}
+
+/* Left virtual joystick */
+#pad{
+  position:fixed;
+  left:calc(20px + env(safe-area-inset-left,0px));
+  bottom:calc(22px + env(safe-area-inset-bottom,0px));
+  width:118px;height:118px;border-radius:50%;
+  background:radial-gradient(circle,#0a152470 0%,#08111db8 72%,#e6c59930 100%);
+  border:1px solid #e6c59966;
+  box-shadow:0 6px 24px #0006,inset 0 0 18px #04091288;
+  pointer-events:auto;touch-action:none;
+  display:flex;align-items:center;justify-content:center;
+  opacity:.82;transition:opacity .18s,border-color .18s
+}
+#pad.active{opacity:1;border-color:#ffe2a9bb}
+#knob{
+  width:46px;height:46px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#f2dfb9cc,#b79662a8 65%,#5e4a2dcc 100%);
+  border:1px solid #fff3d6cc;
+  box-shadow:0 3px 12px #0008;
+  transform:translate3d(0,0,0);pointer-events:none
+}
+
+/* Right primary context action button */
+#btnAct{
+  position:fixed;
+  right:calc(20px + env(safe-area-inset-right,0px));
+  bottom:calc(28px + env(safe-area-inset-bottom,0px));
+  min-width:96px;max-width:44vw;min-height:54px;padding:10px 18px;
+  border-radius:999px;
+  border:1px solid #e6c59977;
+  background:linear-gradient(135deg,#122031dc,#09121ee6);
+  color:#ede5d5;font:14px/1.3 var(--serif);letter-spacing:.14em;
+  text-align:center;box-shadow:0 8px 26px #0008;
+  pointer-events:auto;touch-action:manipulation;
+  transition:transform .12s,border-color .18s,background .18s,opacity .18s;
+  opacity:.62
+}
+#btnAct.hot{
+  opacity:1;border-color:#ffe3a8;color:#fff5dc;
+  background:linear-gradient(135deg,#2a3b48f0,#152332f2);
+  box-shadow:0 0 22px #e6c59944,0 8px 26px #0009
+}
+#btnAct:active{transform:scale(.95)}
+
+/* Compact top-right utility bar */
+#touchBar{
+  position:fixed;
+  top:calc(46px + env(safe-area-inset-top,0px));
+  right:calc(14px + env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;
+  max-width:min(54vw,320px);
+  pointer-events:auto;z-index:5
+}
+#touchBar button{
+  border:1px solid #e6c5994f;border-radius:6px;
+  background:#091320bf;color:#e7dfd0;
+  padding:7px 11px;font:12px/1.2 var(--serif);letter-spacing:.12em;
+  text-align:center;touch-action:manipulation;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)
+}
+#touchBar button.on{
+  border-color:#ffe2a9;color:#ffe6b5;background:#263748dd;
+  box-shadow:0 0 10px #e6c59938
+}
+#touchBar button:active{transform:scale(.94)}
+
+/* Keep goal & subtitles clear of joystick/action button on touch */
+body.touch #goal{
+  left:calc(16px + env(safe-area-inset-left,0px));
+  bottom:calc(154px + env(safe-area-inset-bottom,0px));
+  max-width:min(64vw,360px);font-size:12px;padding:5px 10px 5px 22px
+}
+body.touch #goal:before{top:10px}
+body.touch #sub{
+  bottom:calc(158px + env(safe-area-inset-bottom,0px));
+  width:min(92vw,600px);font-size:14px;padding:9px 18px
+}
+body.touch #place{
+  top:calc(14px + env(safe-area-inset-top,0px));
+  left:calc(14px + env(safe-area-inset-left,0px))
+}
+body.touch #pulse{
+  top:calc(14px + env(safe-area-inset-top,0px));
+  right:calc(14px + env(safe-area-inset-right,0px))
+}
+
+/* Archive replay scrubber larger touch target */
+body.touch #scrub{
+  width:min(82vw,420px);height:28px;top:calc(54px + env(safe-area-inset-top,0px))
+}
+body.touch #reel{top:calc(18px + env(safe-area-inset-top,0px));font-size:13px}
+body.touch #evidence{
+  width:min(86vw,440px);left:50%;top:calc(14px + env(safe-area-inset-top,0px));
+  transform:translateX(-50%) rotate(-1deg);padding:16px 18px;font-size:14px;line-height:1.75
+}
+body.touch #evidence b{font-size:16px;margin-bottom:8px}
+body.touch #evidence i{font-size:14px;margin-top:8px}
+
+/* Portrait phone layout: keep Aoifo visible above bottom-anchored choice card */
+@media(max-width:760px){
+  #evidence{
+    width:min(86vw,440px);left:50%;top:calc(14px + env(safe-area-inset-top,0px));
+    transform:translateX(-50%) rotate(-1deg);padding:16px 18px;font-size:14px;line-height:1.75
+  }
+  #evidence b{font-size:16px;margin-bottom:8px}
+  #evidence i{font-size:14px;margin-top:8px}
+}
+@media(orientation:portrait) and (max-width:760px){
+  #cover{padding:0 8vw;align-items:flex-end;padding-bottom:calc(9vh + env(safe-area-inset-bottom,0px))}
+  #cover>div{width:100%}
+  #cover strong{font-size:clamp(64px,18vw,108px)}
+  #cover h2{margin-bottom:3.5vh;font-size:20px;letter-spacing:.42em}
+  #cover button{width:100%;height:50px}
+  #sheet{justify-content:center;align-items:flex-end;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,transparent 0%,#030a1438 35%,#030a14e8 68%)}
+  #sheet article,#sheet:not(.record) article,#sheet.portrait article,#sheet.record article.many{width:100%;max-height:70dvh;padding:18px 20px}
+  #sheet.portrait article{max-height:52dvh}
+  #speech .lines{width:92vw;margin-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  #words{margin:10px 0 12px 0;font-size:17px;line-height:1.72}
+  #next{margin-left:0;font-size:12px}
+  #echo{top:calc(16px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:170px}
+  body.touch #pad{width:108px;height:108px}
+  body.touch #knob{width:42px;height:42px}
+  body.touch #btnAct{min-width:88px;min-height:48px;padding:9px 14px;font-size:13px}
+}
+
+/* Compact landscape phone layout */
+@media(orientation:landscape) and (max-height:500px){
+  body.touch #pad{width:96px;height:96px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  body.touch #knob{width:38px;height:38px}
+  body.touch #btnAct{bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:44px;padding:8px 14px;font-size:13px}
+  body.touch #goal{bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+  body.touch #sub{bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+  body.touch #touchBar{top:calc(36px + env(safe-area-inset-top,0px));gap:5px}
+  body.touch #touchBar button{padding:5px 9px;font-size:11px}
+}

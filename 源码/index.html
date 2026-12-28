@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Slán　／　明天九点见</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0a1018;color:#f2efe6;overflow:hidden;user-select:none;font-family:"Microsoft YaHei UI",sans-serif;letter-spacing:.08em}canvas,#lens,#veil{position:absolute;inset:0;width:100%;height:100%;touch-action:none}canvas{cursor:grab}canvas:active{cursor:grabbing}#lens{pointer-events:none;background:radial-gradient(ellipse at 50% 44%,transparent 39%,#01051418 64%,#00061664 99%),linear-gradient(180deg,#050e1a6e,transparent 15%,transparent 75%,#0209168c);z-index:1}
+#veil{pointer-events:none;opacity:0;z-index:8;background:#070d16;transition:opacity .45s}
+#hud{position:fixed;inset:0;z-index:2;pointer-events:none;text-shadow:0 1px 5px #000,0 0 14px #000c}#place{position:absolute;top:4.5%;left:3.4%;font:19px Georgia,SimSun,serif;letter-spacing:.18em}#place small{display:block;font:11px Consolas,sans-serif;color:#ece5cf;letter-spacing:.18em;margin-top:9px}#pulse{position:absolute;top:4.5%;right:3.4%;font:13px Consolas,monospace;letter-spacing:.12em;display:flex;align-items:center;gap:14px}#pulse svg{opacity:.9}
+#aim{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:4px;height:4px;background:#fff;border-radius:100%;box-shadow:0 0 4px #000,0 0 0 1px #0005}#aim.hot{width:13px;height:13px;background:#fff3;box-shadow:0 0 8px #4434;border:1px solid white}#hint,#sub,#keys{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+#hint{top:55%;font-size:14px;background:linear-gradient(90deg,transparent,#08101ed9 19%,#08101ed9 81%,transparent);padding:9px 40px;white-space:nowrap}#hint:empty,#sub:empty{display:none}#sub{width:min(750px,85%);bottom:13%;padding:14px 42px;background:linear-gradient(90deg,transparent,#060d18d9 12%,#060d18d9 88%,transparent);font:clamp(15px,1.5vw,21px)/1.8 SimSun,serif;white-space:pre-line}#goal{position:absolute;bottom:4.5%;left:3.4%;font-size:13px;letter-spacing:.08em;border-left:1px solid #eee1b8;padding-left:12px;max-width:62%}#keys{font-size:12px;bottom:4.3%;right:3.4%;left:auto;transform:none;line-height:1.7}#target{position:absolute;font:13px SimSun;transform:translate(-50%,-50%);white-space:nowrap;background:#0b111dcc;padding:8px 13px;border:1px solid #b2b2ae59}
+kbd{font:12px Georgia,serif;letter-spacing:.04em;border:1px solid #e7e1d68a;padding:3px 6px;margin:0 5px;border-radius:2px}#sheet{position:fixed;inset:0;z-index:5;background:linear-gradient(90deg,transparent,#0208133d 34%,#020814e6);display:flex;justify-content:flex-end;align-items:center;padding:4vw;overflow:auto}#sheet[hidden],#hud[hidden]{display:none}
+article{width:min(460px,95vw);background:#101821f5;color:#f4f0e9;padding:clamp(20px,3vw,45px);border:1px solid #bcbeb360;outline:1px solid #bcbeb332;outline-offset:-7px;box-shadow:0 8px 80px #0006;max-height:95vh;overflow:auto}h1{font:normal 30px/1.35 Georgia,SimSun;letter-spacing:.12em;margin:18px 0}p{white-space:pre-line;font-size:15px;line-height:1.95;margin:0 0 20px;letter-spacing:.06em}header,footer{font:12px/1.8 Georgia,"Microsoft YaHei";letter-spacing:.12em;color:#c2b59e}footer{margin-top:20px;cursor:pointer}button{font:14px/1.55 "Microsoft YaHei";color:inherit;border:none;border-top:1px solid #d6dfdf30;background:transparent;padding:12px 5px;cursor:pointer;text-align:left;letter-spacing:.08em}button:hover,button:focus-visible,.selected{background:#d7d6cf1c;color:#ffe2a9}button span{font:12px Consolas;color:#b7b09f;margin-right:13px}#actions{display:grid}.many #actions{grid-template-columns:1fr 1fr;column-gap:14px}.many button{font-size:13px;padding:9px 3px}.many p{font-size:13px}#hud.fade #keys{font-size:11px;opacity:.8}
+@media(max-width:800px){#goal{max-width:55%;font-size:12px}#keys{max-width:38%;font-size:11px}#sub{bottom:17%}#pulse svg{display:none}}
+#wash,#flash,#sundown,#print{position:fixed;inset:0;opacity:0;z-index:1;pointer-events:none}
+#flash{background:#fff}#sundown{background:linear-gradient(#e94625,#ffac48);mix-blend-mode:hard-light}
+#wash{background:linear-gradient(90deg,#f3f6f5ce,#e9f4f572 41%,transparent 55%);transition:opacity .6s}
+#print{display:none;opacity:.28;background:repeating-linear-gradient(0deg,transparent 0px 2px,#080f1538 2px 3px);}
+#lens{background:radial-gradient(ellipse at 50% 46%,transparent 26%,#0007082a 62%,#010508a0 100%),linear-gradient(180deg,#02070a88,transparent 15%,transparent 71%,#0506089c)}
+[hidden]{display:none!important}#cover,#speech,#evidence{position:fixed;z-index:7;inset:0}
+#cover{background:linear-gradient(90deg,#040708ec 0%,#05090ab3 23%,transparent 76%),linear-gradient(0deg,#02070a9a,transparent 32%);display:flex;align-items:center;padding-left:9vw;color:#ede6d5}
+#cover>div{width:min(400px,77vw)}#cover .ed{font:13px/2 Georgia,SimSun;letter-spacing:.36em;color:#c5bfa9}
+#cover strong{display:block;margin:1.6vh 0 0;font:italic normal clamp(80px,10vw,160px)/1.2 Georgia,serif;letter-spacing:-.06em}
+#cover h2{font:normal clamp(18px,2.1vw,29px)/1.6 SimSun;letter-spacing:.5em;margin:0 0 6vh}
+#cover button{font:16px/1.6 SimSun;letter-spacing:.24em;border-top:1px solid #c1b69b59;display:block;width:min(270px,60vw);padding:14px 0}
+#cover button:hover{padding-left:16px}#cover aside{font:12px/1.8 SimSun;color:#cec8b7;margin-top:25px}
+#speech{pointer-events:none;display:flex;align-items:end;justify-content:center;background:linear-gradient(0deg,#030609e8 0%,#030609a8 14%,transparent 40%,transparent 86%,#08091061)}
+#speech .lines{margin:0 auto 4vh;width:min(790px,84vw);text-shadow:1px 2px 5px #000;cursor:pointer}
+#nameplate{display:flex;align-items:center;gap:18px;letter-spacing:.25em;font:normal 15px Georgia,SimSun;color:#e0ca98}
+#nameplate::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#d4c19177,transparent)}
+#words{white-space:pre-line;text-wrap:balance;font:clamp(17px,1.72vw,24px)/1.79 SimSun,serif;margin:15px 0;letter-spacing:.05em}
+#next{color:#d6d5c7;font:12px/1.8 SimSun;display:flex;justify-content:space-between;gap:12px}
+#scrub{position:fixed;top:11%;left:50%;transform:translateX(-50%);z-index:9;width:min(38vw,426px);height:12px;accent-color:#cf975b;cursor:ew-resize}
+#reel{position:fixed;top:6%;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:8;color:#e1d6bc;font:14px Consolas;letter-spacing:.14em;text-shadow:0 2px 5px black}
+#reel i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#cf543a;margin-right:10px}
+#evidence{width:min(38vw,480px);top:12%;left:6%;bottom:auto;pointer-events:none;padding:3vw 3vw 2vw;box-shadow:0 12px 32px #0009;background:#ddd7bd;color:#342d27;font:clamp(13px,1.16vw,19px)/2 SimSun,serif;transform:rotate(-2deg)}
+#evidence b{font:20px/2.1 SimSun;letter-spacing:.22em;display:block;border-bottom:1px solid #50422b;margin-bottom:1.5vh}
+#evidence i{font:17px/1.5 SimSun;display:block;width:max-content;margin:12px 0 0 auto;transform:rotate(-6deg);border:3px double #80332d;padding:4px 14px;color:#80332d}
+#sheet{background:linear-gradient(90deg,transparent,#05080726 34%,#070806c9)}
+article{background:#131815f5;border-color:#e2d0a765;outline-color:#e2d0a732}
+#shotFade{position:fixed;inset:0;z-index:10;pointer-events:none;background:#040706;opacity:0}
+@keyframes reveal{from{opacity:.9}to{opacity:0}}.reveal{animation:reveal .52s ease-out}
+#target{background:#0e110ed9;color:#f5e9cb;padding:6px 10px;font-size:12px}
+#keys{color:#dcd9cb}
+@media (max-height:630px){#cover h2{margin-bottom:3vh}#cover button{padding:8px 0}#cover strong{font-size:68px}#evidence{top:5%}#words{margin:7px 0}}
+#bleach{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 10%,#fff4 30%,#fffffff7 70%);pointer-events:none;z-index:1;opacity:0}
+#echo{position:fixed;top:9%;left:6%;z-index:4;width:min(23vw,316px);pointer-events:none;color:#e8d9bd;font:12px/2 SimSun;letter-spacing:.19em;filter:drop-shadow(0 1px 3px #15212b)}
+#echo{padding:10px 15px;background:linear-gradient(90deg,#101d2ecd,#162d41bc 68%,transparent);border-left:1px solid #d5c7a6}#echo svg{display:block;width:100%;overflow:visible}#echo path{fill:none;stroke-width:1.7;stroke-linecap:round}
+#sheet.record article{color:#2f3940;background:linear-gradient(90deg,#b7ab91 0%,#d8d0b8 2%,#f1ecd9 6%,#e5dfc9 95%,#d3c7aa);outline:1px solid #8c8060;border-color:#425364;border-left:11px solid #253a40;box-shadow:0 18px 60px #0009,6px 4px #bdb294,10px 8px #22363b}
+#sheet.record article::before{content:"707";position:absolute;top:19px;right:25px;letter-spacing:.11em;color:#934936bb;transform:rotate(-6deg);border:3px double;padding:4px 8px;font:17px Georgia}
+article{position:relative}#sheet.record h1{font:normal 26px/1.34 SimSun;margin-top:22px;font-weight:600}
+#sheet.record p{font:clamp(14px,1.17vw,17px)/1.95 SimSun;background:repeating-linear-gradient(0deg,#4e777d30 0px,#4e777d30 1px,transparent 1px,transparent 1.95em)}
+#sheet.record button{border-color:#6a777a5e}#sheet.record button:hover,#sheet.record button:focus-visible,#sheet.record button.selected{color:#7a382b;background:#9a6f3a22}
+#sheet.record footer,#sheet.record header,#sheet.record button span{color:#795338}
+#sheet.record header{padding-right:58px}
+#sheet button.selected{border-left:2px solid;padding-left:10px}
+#speech .lines{width:min(820px,81vw)}
+#words{min-height:1.8em}
+#nameplate[data-person="Aoifo"]{color:#addbff}
+#nameplate[data-person="Aoifo"]::after{background:linear-gradient(90deg,#a9cee0a1,transparent)}
+@media(max-height:650px){#sheet.record article{padding:22px 28px}#sheet.record p{font-size:14px}#sheet.record h1{margin:10px 0;font-size:22px}#sheet.record button{padding:7px 4px}#sheet.record article::before{top:13px}}
+</style><link rel="stylesheet" href="night.css"><link rel="stylesheet" href="touch.css"></head><body><div id="bleach"></div><div id="echo" hidden>707　／　同步记录<svg viewBox="0 0 280 90"><path id="pulseA" stroke="#aee3fa"/><path id="pulseB" stroke="#ffb49f"/></svg></div><div id="wash"></div><div id="print"></div><div id="sundown"></div><div id="flash"></div><div id="lens"></div><div id="hud"><div id="place"></div><div id="pulse"></div><div id="aim"></div><div id="hint"></div><div id="target" hidden></div><div id="sub"></div><div id="goal"></div><div id="keys"></div></div><div id="touchUI" hidden><div id="pad"><div id="knob"></div></div><button type="button" id="btnAct">互动</button><div id="touchBar"><button type="button" id="btnGoal">目标</button><button type="button" id="btnJournal">手账</button><button type="button" id="btnDuck">蹲下</button><button type="button" id="btnHand">看手</button><button type="button" id="btnZoom">近看</button><button type="button" id="btnMenu">菜单</button></div></div>
+<div id="sheet" hidden><article><header></header><h1></h1><p></p><div id="controls"></div><div id="actions"></div><footer>ESC　收起</footer></article></div><div id="veil"></div>
+<div id="cover" hidden><div><div class="ed"><i></i>白瓷之城　 /　 07</div><strong>Slán</strong><h2>明天九点见</h2><button id="resume" hidden></button><button id="start">开始故事　　↵</button><button id="memories">回忆</button><button id="options">设置</button><aside>沐橙澄w　　/　　建议佩戴耳机</aside></div></div>
+<div id="speech" hidden><div class="lines"><div id="nameplate"></div><div id="words"></div><div id="next"><span id="counter"></span><span class="talk-ops"><span id="talkCont">点击 / E 继续</span><button type="button" class="talk-btn" id="talkPrev">← 上一句</button><button type="button" class="talk-btn" id="talkSkip">Esc 略过本段</button></span></div></div></div>
+<div id="reel" hidden></div><input type="range" min="0" max="2" step="0.01" value="0" aria-label="回看多余的两秒" id="scrub" hidden><div id="evidence" hidden></div><div id="shotFade"></div>
+<script src="three.min.js"></script>
+<script src="world.js"></script><script src="finish.js"></script><script src="figures.js"></script><script src="puppet.js"></script><script src="portrait.js"></script><script src="actor.js"></script><script src="details.js"></script><script src="ward.js"></script><script src="city.js"></script><script src="story.js"></script><script src="lines.js"></script><script src="scenes.js"></script><script src="mix.js"></script><script src="play.js"></script><script src="touch.js"></script></body></html>

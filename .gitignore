@@ -1,0 +1,27 @@
+# Build / deploy cache
+.cloudflare/
+node_modules/
+
+# Local inspection screenshots & test artifacts
+检查/
+源码/检查/
+
+# Historical backup snapshots & raw drafts
+源码/初版留档/
+源码/蓝发版修改前/
+源码/制服接入前/
+源码/制服素材/
+源码/原模接入前/
+源码/未采用的平面草图/
+源码/七日修订前/
+源码/回忆版修改前/
+源码/配音接入前/
+源码/试玩报告修订前/
+源码/女主配音版留档/
+
+# Promo video & large local ffmpeg binary (>100MB)
+宣传片/
+
+# Raw intermediate audio captures (keep final sound/09-00.wav)
+源码/sound/music-*.wav
+源码/sound/music-*.dat

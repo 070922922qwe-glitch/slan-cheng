@@ -1,0 +1,12 @@
+{
+  "name": "slan-tomorrow-at-nine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Slán · 明天九点见 — 第一人称 Three.js 叙事游戏（电脑端 & 手机端适配）",
+  "scripts": {
+    "build:web": "node 源码/build-web.cjs",
+    "build:offline": "node 源码/build.cjs",
+    "build": "node 源码/build.cjs && node 源码/build-web.cjs",
+    "deploy": "cf deploy ./网页版"
+  }
+}
